@@ -178,6 +178,9 @@ const DidItRain = ({ className, onClick }) => {
               />
             </button>
             <p className="text-base">마지막 업데이트 : {formattedDate}</p>
+            <p className="text-xs text-gray-400">
+              자료출처: 기상청(기상자료개방포털)
+            </p>
           </div>
         </div>
       </div>

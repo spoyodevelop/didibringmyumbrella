@@ -32,12 +32,15 @@ const AllPOPStats = ({ className }) => {
         <>
           <div className="flex flex-col w-full gap-4 md:gap-8 lg:flex-row lg:gap-12">
             <div className="flex flex-col items-center justify-center w-full gap-4 md:gap-8 lg:w-2/3">
-              <div className="flex items-center justify-center w-full shadow-xl h-80 md:h-96 lg:rounded-xl">
+              <div className="relative flex items-center justify-center w-full shadow-xl h-80 md:h-96 lg:rounded-xl">
                 {transformedData ? (
                   <NivoTotalBar data={transformedData} />
                 ) : (
                   <Loading size="lg" />
                 )}
+                <p className="absolute bottom-1 right-2 text-xs text-gray-400">
+                  자료출처: 기상청(기상자료개방포털)
+                </p>
               </div>
               <AllPOPStatsMainSection className="flex flex-col w-full gap-4 p-4 bg-white rounded-lg shadow-lg sm:p-6 md:p-8 md:rounded-xl" />
             </div>

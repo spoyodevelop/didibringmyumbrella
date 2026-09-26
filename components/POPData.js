@@ -123,9 +123,14 @@ const POPdata = () => {
   }
 
   return (
-    <>
+    <div className="relative w-full h-full">
       {allOfPOPData && popData ? (
-        <MyBarChart data={popDataForNivo.popDataForNivo} />
+        <>
+          <MyBarChart data={popDataForNivo.popDataForNivo} />
+          <p className="absolute bottom-1 right-2 text-xs text-gray-400">
+            자료출처: 기상청(기상자료개방포털)
+          </p>
+        </>
       ) : popDataError || allOfPOPDataError ? (
         // Assuming you have an ErrorComponent defined somewhere in your project
         <>
@@ -134,7 +139,7 @@ const POPdata = () => {
       ) : (
         <Loading size="lg" />
       )}
-    </>
+    </div>
   );
 };
 
