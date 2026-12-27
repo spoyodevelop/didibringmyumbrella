@@ -5,8 +5,16 @@ const {
 } = require("./dateFormatting");
 const { DUMMY_CAPITAL } = require("./locations");
 process.env.TZ = "Asia/Seoul";
-const KOREA_METEOROLOGICAL_API_KEY = process.env.KOREA_METEOROLOGICAL_API_KEY;
-// const { KOREA_METEOROLOGICAL_API_KEY } = require("./majorKeys");
+
+// 공공데이터포털의 기상청 단기예보. API 허브와 같은 서비스라 응답이 같다.
+const BASE_URL = "https://apis.data.go.kr/1360000/VilageFcstInfoService_2.0";
+
+// 포털은 키를 인코딩된 형태로도 준다. 어느 쪽이든 한 번만 인코딩해서 보낸다.
+function getServiceKey() {
+  const key = process.env.DATA_GO_KR_SERVICE_KEY?.trim();
+  if (!key) throw new Error("DATA_GO_KR_SERVICE_KEY 환경 변수가 필요합니다.");
+  return encodeURIComponent(key.includes("%") ? decodeURIComponent(key) : key);
+}
 
 //TODO 가능한 버그 => 0, 1, 2, 3분일때, 데이터베이스에 데이터가 없을수가 있다.
 //이전데이터를 불러오거나, 인터벌을 땡기자.
@@ -39,11 +47,11 @@ function getUrl(locationObj, timeObj) {
   const { dataType, year, month, day, hour, minute } = timeObj;
 
   if (dataType === "pastData") {
-    url = `https://apihub.kma.go.kr/api/typ02/openApi/VilageFcstInfoService_2.0/getVilageFcst?authKey=${KOREA_METEOROLOGICAL_API_KEY}&numOfRows=10&pageNo=1&base_date=${year}${month}${day}&base_time=${hour}${minute}&nx=${
+    url = `${BASE_URL}/getVilageFcst?serviceKey=${getServiceKey()}&numOfRows=10&pageNo=1&base_date=${year}${month}${day}&base_time=${hour}${minute}&nx=${
       convertedX ? convertedX : capitalNX
     }&ny=${convertedY ? convertedY : capitalNY}`;
   } else {
-    url = `https://apihub.kma.go.kr/api/typ02/openApi/VilageFcstInfoService_2.0/getUltraSrtNcst?authKey=${KOREA_METEOROLOGICAL_API_KEY}&numOfRows=10&pageNo=1&base_date=${year}${month}${day}&base_time=${hour}${minute}&nx=${
+    url = `${BASE_URL}/getUltraSrtNcst?serviceKey=${getServiceKey()}&numOfRows=10&pageNo=1&base_date=${year}${month}${day}&base_time=${hour}${minute}&nx=${
       convertedX ? convertedX : capitalNX
     }&ny=${convertedY ? convertedY : capitalNY}`;
   }

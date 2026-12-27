@@ -3,8 +3,8 @@ const { XMLParser } = require("fast-xml-parser");
 const { getTimeObj, getUrl } = require("./getUrlAndTimeObj");
 
 async function fetchWeatherDataWithRetry(usage, dataType, location, delay) {
-  // 최고 5번까지 시도한다.
-  const maxTries = 5;
+  // 최고 3번까지 시도한다.
+  const maxTries = 3;
 
   for (let tries = 1; tries <= maxTries; tries++) {
     try {
@@ -38,16 +38,15 @@ async function fetchWeatherDataWithRetry(usage, dataType, location, delay) {
 async function fetchWeatherData(usage, dataType, location) {
   const timeObj = getTimeObj(usage, dataType);
   const url = getUrl(location, timeObj);
-  console.log(url);
 
   try {
     // 기상청 API로부터 데이터를 가져온다,
-    const response = await fetch(url);
+    const response = await fetch(url, { signal: AbortSignal.timeout(8000) });
 
     // 일반적인 HTTP 에러를 처리한다. 하지만 대개는 여기서 에러가 발생하지 않는다.
     if (response.status !== 200) {
       throw new Error(
-        `Failed to fetch data from ${url}. Status: ${response.status}`
+        `Failed to fetch data for ${location.administrativeArea}. Status: ${response.status}`
       );
     }
     const xmlData = await response.text();
